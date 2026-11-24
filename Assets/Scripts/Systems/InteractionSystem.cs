@@ -6,8 +6,6 @@ public class InteractionSystem : MonoBehaviour
     [SerializeField] private float interactionDistance = 2.25f;
 
     private PlayerMovement movement;
-    private DialogueSystem dialogueSystem;
-    private JournalSystem journalSystem;
     private TimeSystem timeSystem;
     private WorldSystem worldSystem;
     private bool modalLocked;
@@ -18,16 +16,8 @@ public class InteractionSystem : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
-        dialogueSystem = GetComponent<DialogueSystem>();
-        journalSystem = GetComponent<JournalSystem>();
         timeSystem = GetComponent<TimeSystem>();
         worldSystem = GetComponent<WorldSystem>();
-        if (dialogueSystem != null) dialogueSystem.Closed += OnDialogueClosed;
-    }
-
-    private void OnDestroy()
-    {
-        if (dialogueSystem != null) dialogueSystem.Closed -= OnDialogueClosed;
     }
 
     private void Update()
@@ -36,12 +26,6 @@ public class InteractionSystem : MonoBehaviour
         FindNearestTarget();
         if (Keyboard.current == null) return;
 
-        if (dialogueSystem != null && dialogueSystem.IsActive)
-        {
-            if (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame)
-                dialogueSystem.Advance();
-            return;
-        }
         if (Keyboard.current.eKey.wasPressedThisFrame && CurrentTarget != null &&
             worldSystem != null && worldSystem.IsAvailable(CurrentTarget))
             Interact(CurrentTarget);
@@ -80,26 +64,15 @@ public class InteractionSystem : MonoBehaviour
         if (target.Kind == InteractableKind.Item || target.Kind == InteractableKind.NightEvidence)
         {
             if (timeSystem == null || !timeSystem.SpendEnergy(target.EnergyCost)) return;
-            if (journalSystem != null && !string.IsNullOrEmpty(target.JournalTitle))
-                journalSystem.AddEntry(target.Id, target.JournalTitle, target.JournalText, target.DisplayName, "Улика");
             if (GameSession.Instance != null && !string.IsNullOrEmpty(target.CollectedFlagId))
                 GameSession.Instance.Data.SetFlag(target.CollectedFlagId, true);
             if (worldSystem != null) worldSystem.RefreshWorld();
             return;
         }
-
-        if (timeSystem == null || dialogueSystem == null || !timeSystem.SpendEnergy(target.EnergyCost)) return;
-        dialogueSystem.Begin(target);
-        SetDialogueLock(dialogueSystem.IsActive);
     }
 
     private void UpdateMovementState()
     {
         if (movement != null) movement.enabled = !(modalLocked || dialogueLocked);
-    }
-
-    private void OnDialogueClosed()
-    {
-        SetDialogueLock(false);
     }
 }

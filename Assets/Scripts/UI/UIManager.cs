@@ -6,15 +6,10 @@ public class UIManager : MonoBehaviour
     private static UIManager instance;
 
     private InteractionSystem interactionSystem;
-    private DialogueSystem dialogueSystem;
-    private JournalSystem journalSystem;
     private TimeSystem timeSystem;
     private LocationSystem locationSystem;
     private bool journalOpen;
     private bool mapOpen;
-    private readonly HUD hud = new HUD();
-    private readonly DialogueUI dialogueUI = new DialogueUI();
-    private readonly JournalUI journalUI = new JournalUI();
     private readonly LocationMapUI locationMapUI = new LocationMapUI();
     private readonly ToastUI toastUI = new ToastUI();
 
@@ -22,8 +17,6 @@ public class UIManager : MonoBehaviour
     {
         instance = this;
         interactionSystem = GetComponent<InteractionSystem>();
-        dialogueSystem = GetComponent<DialogueSystem>();
-        journalSystem = GetComponent<JournalSystem>();
         timeSystem = GetComponent<TimeSystem>();
         locationSystem = GetComponent<LocationSystem>();
     }
@@ -86,8 +79,6 @@ public class UIManager : MonoBehaviour
 
     private void UpdateModalState()
     {
-        if (journalOpen || mapOpen)
-            if (dialogueSystem != null) dialogueSystem.Cancel();
         if (interactionSystem != null) interactionSystem.SetModalLock(journalOpen || mapOpen);
     }
 
@@ -95,10 +86,6 @@ public class UIManager : MonoBehaviour
     {
         if (GameSession.Instance == null) return;
         SessionData data = GameSession.Instance.Data;
-        hud.Draw(data, interactionSystem, locationSystem);
-        if (dialogueSystem != null && dialogueSystem.IsActive)
-            dialogueUI.Draw(dialogueSystem, journalSystem);
-        if (journalOpen) journalUI.Draw(journalSystem);
         if (mapOpen) locationMapUI.Draw(locationSystem, timeSystem);
         toastUI.Draw();
     }
