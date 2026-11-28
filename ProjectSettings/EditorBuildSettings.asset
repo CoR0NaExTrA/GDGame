@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/DialogTest.unity
+    guid: e19bff022687b514caec822cd174d644
+  - enabled: 1
     path: Assets/Scenes/TestScene.unity
     guid: 34a51fa2539205445ac658c95ed12d87
   - enabled: 1
