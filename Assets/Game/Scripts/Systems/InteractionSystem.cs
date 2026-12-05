@@ -36,6 +36,8 @@ public class InteractionSystem : MonoBehaviour
     /// <summary>
     /// Вызывается из UI/диалогов, чтобы заблокировать движение и повторные нажатия E.
     /// </summary>
+    /// Убрать отсюда
+    /// FindObjectsByType<InteractableObject>(FindObjectsSortMode.None); поправить на свежий код
     public void SetModalLock(bool value)
     {
         modalLocked = value;

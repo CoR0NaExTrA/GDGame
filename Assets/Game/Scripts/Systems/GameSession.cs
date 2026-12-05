@@ -43,7 +43,7 @@ public class GameSession : MonoBehaviour
         ApplyData(GameData.CreateNew(DefaultLocation));
     }
 
-    public static GameSession EnsureExists()
+    private static GameSession EnsureExists()
     {
         if (Instance != null) return Instance;
         GameObject sessionObject = new GameObject("GameSession");

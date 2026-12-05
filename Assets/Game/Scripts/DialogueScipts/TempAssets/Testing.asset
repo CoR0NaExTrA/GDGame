@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameFlagDatabase
   _flags:
   - <Id>k__BackingField: Pablo_and_Niha_Introduction_completed
+  - <Id>k__BackingField: talked_with_bob

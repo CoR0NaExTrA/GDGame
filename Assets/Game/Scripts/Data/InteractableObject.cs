@@ -6,9 +6,6 @@ using UnityEngine.Events;
 /// </summary>
 public class InteractableObject : MonoBehaviour
 {
-    [Header("Основная информация")]
-    [field: SerializeField] public string Id;
-
     [Header("Зона взаимодействия")]
     [Tooltip("Опциональный Collider2D (Trigger). Если задан, взаимодействие срабатывает при входе в эту зону.")]
     [field: SerializeField] public Collider2D InteractionZone;
@@ -16,9 +13,6 @@ public class InteractableObject : MonoBehaviour
     [Header("Условия видимости на сцене")]
     [field: SerializeField] public bool AvailableDuringDay = true;
     [field: SerializeField] public bool AvailableAtNight = true;
-    [field: SerializeField] public string RequiredFlagId;
-    [field: SerializeField] public bool RequiredFlagValue = true;
-    [field: SerializeField] public string HiddenWhenFlagTrueId;
 
     [Header("События взаимодействия")]
     [field: SerializeField] public UnityEvent OnInteracted = new UnityEvent();

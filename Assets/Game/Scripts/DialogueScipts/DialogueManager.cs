@@ -1,12 +1,13 @@
 using DialogueSystems;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class DialogueManager : MonoBehaviour
 {
 
     [SerializeField] private DialogueUI _dialogueUI;
+
+    private InteractionSystem interactionSystem;
 
     private DialogueNode _currentNode;
 
@@ -26,6 +27,8 @@ public class DialogueManager : MonoBehaviour
 
     public void Awake()
     {
+        interactionSystem = FindFirstObjectByType<InteractionSystem>();
+
         Instance = this;
     }
 
@@ -36,9 +39,11 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        //pause da game
         EnterNode(entryNode);
         _dialogueUI.Show();
+
+        if (interactionSystem != null)
+            interactionSystem.SetModalLock(true);
     }
 
     private void EndDialogue()
@@ -46,6 +51,9 @@ public class DialogueManager : MonoBehaviour
         _currentNode = null;
         _dialogueUI.Hide();
         _currentState = DialogueState.Inactive;
+
+        if (interactionSystem != null)
+            interactionSystem.SetModalLock(false);
     }
 
     private void EnterNode(DialogueNode node)

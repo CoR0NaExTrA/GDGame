@@ -15,4 +15,17 @@ MonoBehaviour:
   _lines:
   - <Text>k__BackingField: "\u042F \u043A\u0440\u0435\u0441\u043B\u043E"
     <Speaker>k__BackingField: {fileID: 11400000, guid: 3c28e20a9a39b31459a3dc8758d411ad, type: 2}
+    <ExpressionId>k__BackingField: base
+  _onStartActions: []
+  _onExitActions:
+  - rid: 8480714733260636233
   <NextNode>k__BackingField: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 8480714733260636233
+      type: {class: SetGameFlagAction, ns: , asm: Assembly-CSharp}
+      data:
+        _flag:
+          <Id>k__BackingField: talked_with_bob
+        _value: 1

@@ -19,8 +19,6 @@ public class WorldSystem : MonoBehaviour
 
         GameSession session = GameSession.Instance;
         if (!target.IsAvailableForPeriod(session.Period)) return false;
-        if (!string.IsNullOrEmpty(target.HiddenWhenFlagTrueId) && session.GetFlag(target.HiddenWhenFlagTrueId)) return false;
-        if (!string.IsNullOrEmpty(target.RequiredFlagId) && session.GetFlag(target.RequiredFlagId) != target.RequiredFlagValue) return false;
 
         return true;
     }

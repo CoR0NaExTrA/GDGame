@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 790e4ecb957b6344ba529320d5f2c874, type: 3}
   m_Name: Bob
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  _name: Bob
-  _portrait: {fileID: 807587940, guid: e80f9013947c6c7438343f122640b58b, type: 3}
-  _talkSfx: {fileID: 0}
+  <Name>k__BackingField: Bob
+  <TalkSfx>k__BackingField: {fileID: 0}
+  _expressions:
+  - <Portrait>k__BackingField: {fileID: 807587940, guid: e80f9013947c6c7438343f122640b58b, type: 3}
+    <Id>k__BackingField: base
