@@ -5,36 +5,36 @@ using UnityEngine.UI;
 public class PauseMenuCanvasView : MonoBehaviour
 {
     [Header("Панели")]
-    [SerializeField] private GameObject pausePanel;
-    [SerializeField] private string mainMenuSceneName = "MainMenuScene";
+    [field: SerializeField] private GameObject PausePanel;
+    [field: SerializeField] private string MainMenuSceneName = "MainMenuScene";
 
     [Header("Кнопки")]
-    [SerializeField] private Button resumeButton;
-    [SerializeField] private Button saveButton;
-    [SerializeField] private Button loadButton;
-    [SerializeField] private Button mainMenuButton;
+    [field: SerializeField] private Button ResumeButton;
+    [field: SerializeField] private Button SaveButton;
+    [field: SerializeField] private Button LoadButton;
+    [field: SerializeField] private Button MainMenuButton;
 
     private InteractionSystem interactionSystem;
-    public bool IsOpen => pausePanel != null && pausePanel.activeSelf;
+    public bool IsOpen => PausePanel != null && PausePanel.activeSelf;
 
     private void Awake()
     {
         interactionSystem = FindFirstObjectByType<InteractionSystem>();
 
-        if (pausePanel != null)
-            pausePanel.SetActive(false);
+        if (PausePanel != null)
+            PausePanel.SetActive(false);
 
-        if (resumeButton != null)
-            resumeButton.onClick.AddListener(Close);
+        if (ResumeButton != null)
+            ResumeButton.onClick.AddListener(Close);
 
-        if (saveButton != null)
-            saveButton.onClick.AddListener(OnSaveClicked);
+        if (SaveButton != null)
+            SaveButton.onClick.AddListener(OnSaveClicked);
 
-        if (loadButton != null)
-            loadButton.onClick.AddListener(OnLoadClicked);
+        if (LoadButton != null)
+            LoadButton.onClick.AddListener(OnLoadClicked);
 
-        if (mainMenuButton != null)
-            mainMenuButton.onClick.AddListener(OnMainMenuClicked);
+        if (MainMenuButton != null)
+           MainMenuButton.onClick.AddListener(OnMainMenuClicked);
     }
 
     public void Toggle()
@@ -47,13 +47,13 @@ public class PauseMenuCanvasView : MonoBehaviour
 
     public void Open()
     {
-        if (pausePanel == null)
+        if (PausePanel == null)
             return;
 
-        pausePanel.SetActive(true);
+        PausePanel.SetActive(true);
 
-        if (loadButton != null)
-            loadButton.interactable = SaveSystem.HasSave();
+        if (LoadButton != null)
+            LoadButton.interactable = SaveSystem.HasSave();
 
         if (interactionSystem != null)
             interactionSystem.SetModalLock(true);
@@ -61,10 +61,10 @@ public class PauseMenuCanvasView : MonoBehaviour
 
     public void Close()
     {
-        if (pausePanel == null)
+        if (PausePanel == null)
             return;
 
-        pausePanel.SetActive(false);
+        PausePanel.SetActive(false);
 
         if (interactionSystem != null)
             interactionSystem.SetModalLock(false);
@@ -78,8 +78,8 @@ public class PauseMenuCanvasView : MonoBehaviour
         GameSession.Instance.SaveGame();
         UIManager.ShowToast("Игра сохранена");
 
-        if (loadButton != null)
-            loadButton.interactable = SaveSystem.HasSave();
+        if (LoadButton != null)
+            LoadButton.interactable = SaveSystem.HasSave();
     }
 
     private void OnLoadClicked()
@@ -114,6 +114,6 @@ public class PauseMenuCanvasView : MonoBehaviour
         if (interactionSystem != null)
             interactionSystem.SetModalLock(false);
 
-        SceneManager.LoadScene(mainMenuSceneName);
+        SceneManager.LoadScene(MainMenuSceneName);
     }
 }

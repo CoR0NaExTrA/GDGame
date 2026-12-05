@@ -2,16 +2,16 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(PlayerMovement))]
 public class InteractionSystem : MonoBehaviour
 {
-    [SerializeField] private float interactionDistance = 2.25f;
-    [SerializeField] private UnityEvent<InteractableObject> onTargetChanged = new UnityEvent<InteractableObject>();
+    [field: SerializeField] private float InteractionDistance = 2.25f;
+    [field: SerializeField] private UnityEvent<InteractableObject> OnTargetChanged = new UnityEvent<InteractableObject>();
 
     private PlayerMovement movement;
     private bool modalLocked;
 
     public InteractableObject CurrentTarget { get; private set; }
-    public UnityEvent<InteractableObject> OnTargetChanged => onTargetChanged;
 
     private void Awake()
     {
@@ -46,15 +46,18 @@ public class InteractionSystem : MonoBehaviour
     private void FindNearestTarget()
     {
         InteractableObject bestTarget = null;
-        float bestDistance = interactionDistance;
+        float bestDistance = InteractionDistance;
 
-        InteractableObject[] objects = FindObjectsByType<InteractableObject>();
+        InteractableObject[] objects = FindObjectsByType<InteractableObject>(FindObjectsSortMode.None);
         foreach (InteractableObject candidate in objects)
         {
             if (candidate == null || !candidate.isActiveAndEnabled) continue;
 
-            float distance = Vector2.Distance(transform.position, candidate.transform.position);
-            if (distance > bestDistance) continue;
+            float distance = candidate.GetDistanceTo(transform.position);
+            bool isInsideZone = candidate.InteractionZone != null && distance <= 0.001f;
+
+            if (candidate.InteractionZone != null && !isInsideZone) continue;
+            if (!isInsideZone && distance > bestDistance) continue;
 
             bestDistance = distance;
             bestTarget = candidate;
@@ -63,10 +66,11 @@ public class InteractionSystem : MonoBehaviour
         SetCurrentTarget(bestTarget);
     }
 
+
     private void SetCurrentTarget(InteractableObject newTarget)
     {
         if (CurrentTarget == newTarget) return;
         CurrentTarget = newTarget;
-        onTargetChanged?.Invoke(CurrentTarget);
+        OnTargetChanged?.Invoke(CurrentTarget);
     }
 }

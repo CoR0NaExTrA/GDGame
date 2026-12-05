@@ -3,22 +3,22 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private string gameSceneName = "TestScene";
-    [SerializeField] private GameObject settingsPanel;
-    [SerializeField] private GameObject mainMenu;
+    [field: SerializeField] private string GameSceneName = "TestScene";
+    [field: SerializeField] private GameObject SettingsPanel;
+    [field: SerializeField] private GameObject MainMenuPanel;
 
     public void PlayGame()
     {
-        GameSession.Instance.StartNewGame(gameSceneName);
-        SceneManager.LoadScene(gameSceneName);
+        GameSession.Instance.StartNewGame(GameSceneName);
+        SceneManager.LoadScene(GameSceneName);
     }
 
     public void OpenSettings()
     {
-        if (settingsPanel != null)
-            settingsPanel.SetActive(true);
-        if (mainMenu != null)
-            mainMenu.SetActive(false);
+        if (SettingsPanel != null)
+            SettingsPanel.SetActive(true);
+        if (MainMenuPanel != null)
+            MainMenuPanel.SetActive(false);
     }
 
     public void ContinueGame()
@@ -27,7 +27,7 @@ public class MainMenu : MonoBehaviour
         if (status == SaveLoadStatus.Loaded)
         {
             string sceneToLoad = string.IsNullOrEmpty(GameSession.Instance.CurrentLocation)
-                ? gameSceneName
+                ? GameSceneName
                 : GameSession.Instance.CurrentLocation;
 
             SceneManager.LoadScene(sceneToLoad);
@@ -36,10 +36,10 @@ public class MainMenu : MonoBehaviour
 
     public void CloseSettings()
     {
-        if (settingsPanel != null)
-            settingsPanel.SetActive(false);
-        if (mainMenu != null)
-            mainMenu.SetActive(true);
+        if (SettingsPanel != null)
+            SettingsPanel.SetActive(false);
+        if (MainMenuPanel != null)
+            MainMenuPanel.SetActive(true);
     }
 
     public void QuitGame()

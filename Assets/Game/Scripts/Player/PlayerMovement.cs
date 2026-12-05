@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
     public float speed = 5f;
@@ -21,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
         if (animator != null)
         {
             animator.SetFloat("MoveX", 0f);
-            animator.SetFloat("MoveY", -1f); // Смотрит вниз при старте
+            animator.SetFloat("MoveY", -1f);
         }
     }
 
@@ -51,7 +52,6 @@ public class PlayerMovement : MonoBehaviour
         {
             animator.SetFloat("Speed", movement.sqrMagnitude);
 
-            // Запоминаем последнее направление только во время движения
             if (movement.sqrMagnitude > 0.01f)
             {
                 animator.SetFloat("MoveX", movement.x);

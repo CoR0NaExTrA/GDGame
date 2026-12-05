@@ -10,7 +10,6 @@ public enum SaveLoadStatus
     Corrupt
 }
 
-/// <summary>JSON persistence only; it has no references to scene or gameplay systems.</summary>
 public static class SaveSystem
 {
     private const string FileName = "detective-save.json";

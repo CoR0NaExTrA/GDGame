@@ -7,53 +7,58 @@ using UnityEngine.Events;
 public class InteractableObject : MonoBehaviour
 {
     [Header("Основная информация")]
-    [SerializeField] private string id;
-    [SerializeField] private string displayName;
+    [field: SerializeField] public string Id;
+
+    [Header("Зона взаимодействия")]
+    [Tooltip("Опциональный Collider2D (Trigger). Если задан, взаимодействие срабатывает при входе в эту зону.")]
+    [field: SerializeField] public Collider2D InteractionZone;
 
     [Header("Условия видимости на сцене")]
-    [SerializeField] private bool availableDuringDay = true;
-    [SerializeField] private bool availableAtNight = true;
-    [SerializeField] private string requiredFlagId;
-    [SerializeField] private bool requiredFlagValue = true;
-    [SerializeField] private string hiddenWhenFlagTrueId;
+    [field: SerializeField] public bool AvailableDuringDay = true;
+    [field: SerializeField] public bool AvailableAtNight = true;
+    [field: SerializeField] public string RequiredFlagId;
+    [field: SerializeField] public bool RequiredFlagValue = true;
+    [field: SerializeField] public string HiddenWhenFlagTrueId;
 
     [Header("События взаимодействия")]
-    [SerializeField] private UnityEvent onInteracted = new UnityEvent();
+    [field: SerializeField] public UnityEvent OnInteracted = new UnityEvent();
 
-    public string Id => id;
-    public string DisplayName => displayName;
-    public string HiddenWhenFlagTrueId => hiddenWhenFlagTrueId;
-    public string RequiredFlagId => requiredFlagId;
-    public bool RequiredFlagValue => requiredFlagValue;
-    public UnityEvent OnInteracted => onInteracted;
+    private void Reset()
+    {
+        // Автоматически подхватит триггер-коллайдер при добавлении скрипта
+        foreach (Collider2D col in GetComponents<Collider2D>())
+        {
+            if (col.isTrigger)
+            {
+                InteractionZone = col;
+                break;
+            }
+        }
+    }
 
     public bool IsAvailableForPeriod(TimePeriod period)
     {
-        return period == TimePeriod.Day ? availableDuringDay : availableAtNight;
+        return period == TimePeriod.Day ? AvailableDuringDay : AvailableAtNight;
     }
 
-    public void ConfigureRuntime(
-        string objectId,
-        string name,
-        bool daytime,
-        bool nighttime,
-        string hideFlag = null,
-        string requiredFlag = null,
-        bool requiredValue = true)
+    /// <summary>
+    /// Возвращает расстояние от точки до зоны триггера (0, если игрок внутри) или до центра объекта.
+    /// </summary>
+    public float GetDistanceTo(Vector2 point)
     {
-        id = objectId;
-        displayName = name;
-        availableDuringDay = daytime;
-        availableAtNight = nighttime;
-        hiddenWhenFlagTrueId = hideFlag;
-        requiredFlagId = requiredFlag;
-        requiredFlagValue = requiredValue;
+        if (InteractionZone != null && InteractionZone.enabled)
+        {
+            Vector2 closest = InteractionZone.ClosestPoint(point);
+            return Vector2.Distance(point, closest);
+        }
+
+        return Vector2.Distance(point, transform.position);
     }
 
     public bool TryInteract()
     {
         if (!isActiveAndEnabled) return false;
-        onInteracted?.Invoke();
+        OnInteracted?.Invoke();
         return true;
     }
 }
